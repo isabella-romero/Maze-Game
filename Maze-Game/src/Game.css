@@ -1,0 +1,158 @@
+@font-face {
+  font-family: "CuteMonsterFont";
+  src: url("./assets/fonts/CuteMonsterFont.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+.game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: "CuteMonsterFont";
+  color: #fff;
+  background: #2b001f;
+  min-height: 100vh;
+  text-align: center;
+  padding: 2rem;
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+}
+
+.cell {
+  /* Make square cells based on smaller viewport dimension */
+  width: calc(80vmin / 25);
+  height: calc(80vmin / 25);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: calc(0.8rem + 0.5vmin);
+  box-sizing: border-box;
+}
+
+.wall { background: #2e003d; }
+.path { background: #ffb347; }
+.start { font-size: 0.7rem; color: #fff; }
+.pumpkin { font-size: 1.5rem; display: inline-block; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.controls button {
+  flex: 1 1 40%;
+  min-width: 60px;
+  margin: 4px;
+  font-size: 1.5rem;
+  padding: 10px;
+  border: none;
+  border-radius: 12px;
+  background: #ff7518;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.controls button:hover {
+  transform: scale(1.1);
+  background: #ffa500;
+}
+
+.chest:hover {
+  transform: scale(1.2);
+  transition: transform 0.2s ease;
+  cursor: pointer;
+}
+
+.coin-rain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 999;
+}
+
+.coin {
+  position: absolute;
+  top: -50px;
+  font-size: 2rem;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.coin:nth-child(1) { left: 5%; animation-duration: 3s; }
+.coin:nth-child(2) { left: 15%; animation-duration: 4s; }
+.coin:nth-child(3) { left: 25%; animation-duration: 3.5s; }
+.coin:nth-child(4) { left: 35%; animation-duration: 5s; }
+.coin:nth-child(5) { left: 45%; animation-duration: 3.2s; }
+.coin:nth-child(6) { left: 55%; animation-duration: 4.5s; }
+.coin:nth-child(7) { left: 65%; animation-duration: 3.8s; }
+.coin:nth-child(8) { left: 75%; animation-duration: 4.2s; }
+.coin:nth-child(9) { left: 85%; animation-duration: 3.6s; }
+.coin:nth-child(10){ left: 95%; animation-duration: 5s; }
+.coin:nth-child(11){ left: 10%; animation-duration: 4.3s; }
+.coin:nth-child(12){ left: 20%; animation-duration: 3.9s; }
+
+.hidden-message {
+  font-family: "CuteMonsterFont";
+  text-align: center;
+  color: #ff7518;
+  animation: fadeIn 1s ease-in-out;
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.halloween-animation span {
+  position: absolute;
+  font-size: 2rem;
+  animation: float 4s ease-in-out infinite;
+}
+
+.ghost { top: 20%; left: 10%; animation-delay: 0s; }
+.bat { top: 30%; right: 10%; animation-delay: 0.5s; }
+.cat { bottom: 20%; left: 20%; animation-delay: 1s; }
+.candy { bottom: 10%; right: 15%; animation-delay: 1.5s; }
+
+@keyframes float {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  50% { transform: translateY(-20px) rotate(15deg); opacity: 0.8; }
+  100% { transform: translateY(0) rotate(-15deg); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Mobile tweaks */
+@media (max-width: 600px) {
+  .controls button {
+    font-size: 1.2rem;
+    padding: 8px;
+    min-width: 50px;
+  }
+}
